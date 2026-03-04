@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, Text, StyleSheet, Pressable, Image } from 'react-native';
 import type { NavKey } from '../types/navigation';
 
 type NavbarProps = {
@@ -7,6 +7,8 @@ type NavbarProps = {
   cartCount?: number;
   onNavigate?: (key: NavKey) => void;
 };
+
+const CART_ICON = require('../assets/icons/shopping-cart.png');
 
 export default function Navbar({
   active = 'home',
@@ -20,10 +22,10 @@ export default function Navbar({
       </View>
 
       <View style={styles.right}>
-        {['home', 'shop', 'admin'].map(item => (
+        {(['home', 'shop', 'admin'] as NavKey[]).map(item => (
           <Pressable
             key={item}
-            onPress={() => onNavigate?.(item as NavKey)}
+            onPress={() => onNavigate?.(item)}
             style={[styles.navItem, active === item && styles.activeItem]}
           >
             <Text
@@ -35,7 +37,8 @@ export default function Navbar({
         ))}
 
         <View style={styles.cart}>
-          <Text>🛒</Text>
+          <Image source={CART_ICON} style={styles.cartIcon} />
+
           <View style={styles.badge}>
             <Text style={styles.badgeText}>{cartCount}</Text>
           </View>
@@ -88,6 +91,11 @@ const styles = StyleSheet.create({
     marginLeft: 10,
     position: 'relative',
   },
+  cartIcon: {
+    width: 22,
+    height: 22,
+    resizeMode: 'contain',
+  },
   badge: {
     position: 'absolute',
     top: -6,
@@ -95,9 +103,14 @@ const styles = StyleSheet.create({
     backgroundColor: 'red',
     borderRadius: 10,
     paddingHorizontal: 6,
+    minWidth: 18,
+    height: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   badgeText: {
     color: '#fff',
     fontSize: 12,
+    fontWeight: '700',
   },
 });
