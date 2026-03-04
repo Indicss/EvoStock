@@ -104,6 +104,11 @@ const emptyForm: FormData = {
   stock: '',
 };
 
+const STAT_ICONS = {
+  products: require('../assets/icons/box.png'),
+  active: require('../assets/icons/bar-chart.png'),
+};
+
 function titleCaseCategory(c: Product['category']) {
   return c.charAt(0).toUpperCase() + c.slice(1);
 }

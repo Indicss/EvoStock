@@ -1,1 +1,1 @@
-export type NavKey = 'home' | 'shop' | 'admin';
+export type NavKey = 'home' | 'shop' | 'admin' | 'login' | 'register';

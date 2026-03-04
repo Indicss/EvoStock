@@ -22,19 +22,21 @@ export default function Navbar({
       </View>
 
       <View style={styles.right}>
-        {(['home', 'shop', 'admin'] as NavKey[]).map(item => (
-          <Pressable
-            key={item}
-            onPress={() => onNavigate?.(item)}
-            style={[styles.navItem, active === item && styles.activeItem]}
-          >
-            <Text
-              style={[styles.navText, active === item && styles.activeText]}
+        {(['home', 'shop', 'admin', 'login', 'register'] as NavKey[]).map(
+          item => (
+            <Pressable
+              key={item}
+              onPress={() => onNavigate?.(item)}
+              style={[styles.navItem, active === item && styles.activeItem]}
             >
-              {item.charAt(0).toUpperCase() + item.slice(1)}
-            </Text>
-          </Pressable>
-        ))}
+              <Text
+                style={[styles.navText, active === item && styles.activeText]}
+              >
+                {item.charAt(0).toUpperCase() + item.slice(1)}
+              </Text>
+            </Pressable>
+          ),
+        )}
 
         <View style={styles.cart}>
           <Image source={CART_ICON} style={styles.cartIcon} />
