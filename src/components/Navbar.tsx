@@ -18,7 +18,7 @@ export default function Navbar({
   return (
     <View style={styles.wrap}>
       <View style={styles.left}>
-        <Text style={styles.brand}>SneakerHub</Text>
+        <Text style={styles.brand}>EvoStock</Text>
       </View>
 
       <View style={styles.right}>

@@ -19,7 +19,7 @@ const Login = ({ onNavigate }: Props) => {
       <View style={styles.content}>
         <View style={styles.card}>
           <Text style={styles.title}>EvoStock</Text>
-          <Text style={styles.subtitle}>Autentificare</Text>
+          <Text style={styles.subtitle}>Authentification</Text>
 
           <TextInput
             style={styles.input}
@@ -41,14 +41,14 @@ const Login = ({ onNavigate }: Props) => {
             onPress={() => onNavigate('home')}
             activeOpacity={0.85}
           >
-            <Text style={styles.buttonText}>Loghează-te</Text>
+            <Text style={styles.buttonText}>Log-in</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
             onPress={() => onNavigate('register')}
             activeOpacity={0.85}
           >
-            <Text style={styles.linkText}>Nu ai un cont? Înregistrează-te</Text>
+            <Text style={styles.linkText}> Register</Text>
           </TouchableOpacity>
         </View>
       </View>

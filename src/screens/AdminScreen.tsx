@@ -265,7 +265,6 @@ export default function AdminScreen({ active, cartCount, onNavigate }: Props) {
         style={styles.scroll}
         contentContainerStyle={styles.container}
       >
-        {/* Header */}
         <View style={styles.header}>
           <Text style={styles.h1}>Admin Dashboard</Text>
           <Text style={styles.sub}>
@@ -273,7 +272,6 @@ export default function AdminScreen({ active, cartCount, onNavigate }: Props) {
           </Text>
         </View>
 
-        {/* Stats */}
         <View style={styles.statsGrid}>
           {stats.map(s => (
             <View key={s.label} style={styles.statCard}>
@@ -288,7 +286,6 @@ export default function AdminScreen({ active, cartCount, onNavigate }: Props) {
           ))}
         </View>
 
-        {/* Table Card */}
         <View style={styles.card}>
           <View style={styles.cardHeader}>
             <Text style={styles.cardTitle}>Product Inventory</Text>
@@ -298,7 +295,6 @@ export default function AdminScreen({ active, cartCount, onNavigate }: Props) {
             </Pressable>
           </View>
 
-          {/* Table Head */}
           <View style={[styles.row, styles.headRow]}>
             <Text style={[styles.cell, styles.colId, styles.headText]}>ID</Text>
             <Text style={[styles.cell, styles.colName, styles.headText]}>
@@ -324,7 +320,6 @@ export default function AdminScreen({ active, cartCount, onNavigate }: Props) {
             </Text>
           </View>
 
-          {/* Table Body */}
           {products.map(p => (
             <View key={p.id} style={[styles.row, styles.bodyRow]}>
               <Text style={[styles.cell, styles.colId]}>{p.id}</Text>
@@ -384,7 +379,6 @@ export default function AdminScreen({ active, cartCount, onNavigate }: Props) {
         </View>
       </ScrollView>
 
-      {/* Add Modal */}
       <Modal
         visible={isAddOpen}
         transparent
@@ -405,7 +399,6 @@ export default function AdminScreen({ active, cartCount, onNavigate }: Props) {
         </View>
       </Modal>
 
-      {/* Edit Modal */}
       <Modal
         visible={!!editingProduct}
         transparent

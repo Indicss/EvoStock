@@ -6,7 +6,7 @@ export default function FooterSection() {
     <View style={styles.wrapper}>
       <View style={styles.container}>
         <View style={styles.column}>
-          <Text style={styles.title}>About SneakerHub</Text>
+          <Text style={styles.title}>About EvoStock</Text>
           <Text style={styles.text}>
             Your premier destination for the latest and greatest in sneaker
             culture.

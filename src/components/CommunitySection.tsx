@@ -5,7 +5,7 @@ export default function CommunitySection() {
   return (
     <View style={styles.wrapper}>
       <View style={styles.card}>
-        <Text style={styles.title}>Join the SneakerHub Community</Text>
+        <Text style={styles.title}>Join the EvoStock Community</Text>
 
         <Text style={styles.subtitle}>
           Get exclusive access to new releases, special offers, and sneaker

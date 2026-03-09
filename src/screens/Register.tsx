@@ -18,8 +18,8 @@ const Register = ({ onNavigate }: Props) => {
     <SafeAreaView style={styles.container}>
       <View style={styles.content}>
         <View style={styles.card}>
-          <Text style={styles.title}>Cont Nou</Text>
-          <Text style={styles.subtitle}>Creează un cont pentru EvoStock</Text>
+          <Text style={styles.title}>New Profile</Text>
+          <Text style={styles.subtitle}>EvoStock</Text>
 
           <TextInput
             style={styles.input}
@@ -47,14 +47,14 @@ const Register = ({ onNavigate }: Props) => {
             onPress={() => onNavigate('home')}
             activeOpacity={0.85}
           >
-            <Text style={styles.buttonText}>Creează Cont</Text>
+            <Text style={styles.buttonText}>Register</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
             onPress={() => onNavigate('login')}
             activeOpacity={0.85}
           >
-            <Text style={styles.linkText}>Ai deja cont? Loghează-te</Text>
+            <Text style={styles.linkText}>Log-in</Text>
           </TouchableOpacity>
         </View>
       </View>
