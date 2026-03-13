@@ -5,11 +5,11 @@ export default function CommunitySection() {
   return (
     <View style={styles.wrapper}>
       <View style={styles.card}>
-        <Text style={styles.title}>Join the EvoStock Community</Text>
+        <Text style={styles.title}>Alătură-te comunității EvoStock</Text>
 
         <Text style={styles.subtitle}>
-          Get exclusive access to new releases, special offers, and sneaker
-          culture news
+          Obțineți acces exclusiv la lansări noi, oferte speciale și știri
+          despre cultura adidașilor
         </Text>
 
         <Pressable
@@ -22,7 +22,7 @@ export default function CommunitySection() {
             pressed && styles.buttonPressed,
           ]}
         >
-          <Text style={styles.buttonText}>Sign Up Now</Text>
+          <Text style={styles.buttonText}>Înregistrează-te acum</Text>
         </Pressable>
       </View>
     </View>

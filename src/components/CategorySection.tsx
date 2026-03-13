@@ -17,7 +17,7 @@ type Props = {
 export default function CategorySection({ onSelect }: Props) {
   return (
     <View style={styles.section}>
-      <Text style={styles.heading}>Shop by Category</Text>
+      <Text style={styles.heading}>Cumpărături după categorie</Text>
 
       <View style={styles.grid}>
         {CATEGORIES.map(c => (

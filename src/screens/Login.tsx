@@ -9,6 +9,7 @@ import {
   Pressable,
 } from 'react-native';
 import { NavKey } from '../types/navigation';
+import { saveUser } from '../utils/auth';
 
 type Props = {
   onNavigate: (key: NavKey) => void;
@@ -16,6 +17,58 @@ type Props = {
 
 const Login = ({ onNavigate }: Props) => {
   const [showPassword, setShowPassword] = useState(false);
+
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+
+  const handleLogin = async () => {
+    try {
+      setError('');
+      setSuccess('');
+
+      if (!email.trim() || !password.trim()) {
+        setError('Completează emailul și parola.');
+        return;
+      }
+
+      setLoading(true);
+
+      const response = await fetch('http://localhost:5100/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email: email.trim(),
+          password,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(data.message || 'Autentificarea a eșuat.');
+        return;
+      }
+
+      await saveUser(data.user);
+
+      setSuccess(data.message || 'Autentificare reușită.');
+
+      setTimeout(() => {
+        onNavigate('home');
+      }, 800);
+    } catch (err) {
+      console.error('Login error:', err);
+      setError('Nu s-a putut face conexiunea cu serverul.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -46,40 +99,75 @@ const Login = ({ onNavigate }: Props) => {
                 placeholderTextColor="rgba(255,255,255,0.55)"
                 keyboardType="email-address"
                 autoCapitalize="none"
+                value={email}
+                onChangeText={setEmail}
               />
             </View>
           </View>
 
           <View style={styles.inputWrapper}>
-            <Text style={styles.label}>Password</Text>
+            <Text style={styles.label}>Parolă</Text>
             <View style={styles.passwordContainer}>
               <TextInput
                 style={styles.passwordInput}
-                placeholder="Password"
+                placeholder="Parolă"
                 placeholderTextColor="rgba(255,255,255,0.55)"
                 secureTextEntry={!showPassword}
+                value={password}
+                onChangeText={setPassword}
               />
               <Pressable onPress={() => setShowPassword(!showPassword)}>
                 <Text style={styles.showText}>
-                  {showPassword ? 'Hide' : 'Show'}
+                  {showPassword ? 'Ascunde' : 'Arată'}
                 </Text>
               </Pressable>
             </View>
           </View>
 
           <TouchableOpacity activeOpacity={0.8}>
-            <Text style={styles.forgot}>Forgot Password?</Text>
+            <Text style={styles.forgot}>Ai uitat parola?</Text>
           </TouchableOpacity>
+
+          {!!error && (
+            <Text
+              style={{
+                color: '#fecaca',
+                fontSize: 12,
+                marginBottom: 10,
+                textAlign: 'center',
+                fontWeight: '600',
+              }}
+            >
+              {error}
+            </Text>
+          )}
+
+          {!!success && (
+            <Text
+              style={{
+                color: '#bbf7d0',
+                fontSize: 12,
+                marginBottom: 10,
+                textAlign: 'center',
+                fontWeight: '600',
+              }}
+            >
+              {success}
+            </Text>
+          )}
 
           <TouchableOpacity
             style={styles.signInButton}
-            onPress={() => onNavigate('home')}
+            onPress={handleLogin}
             activeOpacity={0.9}
+            disabled={loading}
           >
-            <Text style={styles.signInButtonText}>Sign in</Text>
+            <Text style={styles.signInButtonText}>
+              {loading ? 'Se autentifică...' : 'Intră în cont'}
+            </Text>
           </TouchableOpacity>
 
-          <Text style={styles.orText}>or continue with</Text>
+          <Text style={styles.orText}>sau continuă cu</Text>
 
           <View style={styles.socialRow}>
             <TouchableOpacity style={styles.socialBtn} activeOpacity={0.8}>
@@ -100,8 +188,8 @@ const Login = ({ onNavigate }: Props) => {
             activeOpacity={0.8}
           >
             <Text style={styles.registerText}>
-              Don&apos;t have an account yet?{' '}
-              <Text style={styles.registerLink}>Register for free</Text>
+              Nu ai încă un cont?{' '}
+              <Text style={styles.registerLink}>Înregistrează-te gratuit</Text>
             </Text>
           </TouchableOpacity>
         </View>

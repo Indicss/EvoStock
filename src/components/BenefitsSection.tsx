@@ -4,20 +4,20 @@ import { View, Text, StyleSheet, Image } from 'react-native';
 const BENEFITS = [
   {
     key: 'shipping',
-    title: 'Free Shipping',
-    subtitle: 'On orders over $100',
+    title: 'Livrare Gratuită',
+    subtitle: 'Comenzi de la $100',
     icon: require('../assets/icons/fast.png'),
   },
   {
     key: 'payment',
-    title: 'Secure Payment',
-    subtitle: '100% secure transactions',
+    title: 'Achitare Securizată',
+    subtitle: '100% tranzacții securizate',
     icon: require('../assets/icons/credit-card.png'),
   },
   {
     key: 'trends',
-    title: 'Latest Trends',
-    subtitle: 'Always up-to-date styles',
+    title: 'Ultima Modă',
+    subtitle: 'Stiluri mereu la modă',
     icon: require('../assets/icons/trending.png'),
   },
 ];

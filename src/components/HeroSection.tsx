@@ -15,13 +15,13 @@ export default function HeroSection({ onShop }: Props) {
       style={styles.container}
     >
       <View style={styles.content}>
-        <Text style={styles.title}>Step Into Your Style</Text>
+        <Text style={styles.title}>Pășește În Stilul Tău</Text>
         <Text style={styles.subtitle}>
-          Discover the perfect sneakers for every occasion.
+          Descoperă încălțămintea perfectă pentru fiecare ocazie.
         </Text>
 
         <Pressable style={styles.button} onPress={onShop}>
-          <Text style={styles.buttonText}>Shop Now →</Text>
+          <Text style={styles.buttonText}>Cumpără acum →</Text>
         </Pressable>
       </View>
     </LinearGradient>

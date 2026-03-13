@@ -29,11 +29,11 @@ type Product = {
   quantity: number;
 };
 
-const CATEGORIES = ['All', 'Running', 'Basketball', 'Training', 'Lifestyle'];
+const CATEGORIES = ['Toate', 'Alergare', 'Baschet', 'Antrenament', 'Lifestyle'];
 
 export default function ShopScreen({ active, cartCount, onNavigate }: Props) {
   const [query, setQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<string>('All');
+  const [activeCategory, setActiveCategory] = useState<string>('Toate');
   const [favorites, setFavorites] = useState<Record<string, boolean>>({});
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -55,10 +55,10 @@ export default function ShopScreen({ active, cartCount, onNavigate }: Props) {
 
         const mappedProducts: Product[] = data.map((item: any) => ({
           id: String(item.id ?? item.Id),
-          name: item.name ?? item.Name ?? 'Unnamed Product',
-          category: item.category ?? item.Category ?? 'Uncategorized',
+          name: item.name ?? item.Name ?? 'Produs fără nume',
+          category: item.category ?? item.Category ?? 'Fără categorie',
           description:
-            item.description ?? item.Description ?? 'No description available',
+            item.description ?? item.Description ?? 'Nu există descriere',
           price: Number(item.price ?? item.Price ?? 0),
           quantity: Number(item.quantity ?? item.Quantity ?? 0),
           imageUri:
@@ -70,7 +70,7 @@ export default function ShopScreen({ active, cartCount, onNavigate }: Props) {
         setProducts(mappedProducts);
       } catch (err) {
         console.error('Failed to load products:', err);
-        setError('Failed to load products from API.');
+        setError('Nu s-au putut încărca produsele din API.');
       } finally {
         setLoading(false);
       }
@@ -84,7 +84,7 @@ export default function ShopScreen({ active, cartCount, onNavigate }: Props) {
 
     return products.filter(p => {
       const matchesCategory =
-        activeCategory === 'All' ? true : p.category === activeCategory;
+        activeCategory === 'Toate' ? true : p.category === activeCategory;
 
       const matchesQuery =
         q.length === 0
@@ -108,9 +108,9 @@ export default function ShopScreen({ active, cartCount, onNavigate }: Props) {
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
         <View style={styles.banner}>
           <View style={styles.bannerInner}>
-            <Text style={styles.bannerTitle}>Sneaker Collection</Text>
+            <Text style={styles.bannerTitle}>Colecție de sneakers</Text>
             <Text style={styles.bannerSubtitle}>
-              Browse our complete selection of premium sneakers
+              Descoperă întreaga noastră selecție de sneakers premium
             </Text>
           </View>
         </View>
@@ -121,7 +121,7 @@ export default function ShopScreen({ active, cartCount, onNavigate }: Props) {
             <TextInput
               value={query}
               onChangeText={setQuery}
-              placeholder="Search sneakers..."
+              placeholder="Caută sneakers..."
               placeholderTextColor="#9ca3af"
               style={styles.searchInput}
             />
@@ -129,7 +129,7 @@ export default function ShopScreen({ active, cartCount, onNavigate }: Props) {
         </View>
 
         <View style={[styles.section, styles.filters]}>
-          <Text style={styles.filtersLabel}>Filter by Category</Text>
+          <Text style={styles.filtersLabel}>Filtrează după categorie</Text>
 
           <View style={styles.pillsRow}>
             {CATEGORIES.map(c => {
@@ -157,18 +157,18 @@ export default function ShopScreen({ active, cartCount, onNavigate }: Props) {
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.h2}>All Sneakers</Text>
+          <Text style={styles.h2}>Toți sneakersii</Text>
           <Text style={styles.muted}>
             {loading
-              ? 'Loading products...'
-              : `${filtered.length} products available`}
+              ? 'Se încarcă produsele...'
+              : `${filtered.length} produse disponibile`}
           </Text>
         </View>
 
         {loading ? (
           <View style={styles.stateBox}>
             <ActivityIndicator size="large" color="#0b1220" />
-            <Text style={styles.stateText}>Loading products...</Text>
+            <Text style={styles.stateText}>Se încarcă produsele...</Text>
           </View>
         ) : error ? (
           <View style={styles.stateBox}>
@@ -216,7 +216,7 @@ export default function ShopScreen({ active, cartCount, onNavigate }: Props) {
                       onPress={() => console.log('Add to cart', p.id)}
                       style={styles.addBtn}
                     >
-                      <Text style={styles.addBtnText}>🛒 Add to Cart</Text>
+                      <Text style={styles.addBtnText}>🛒 Adaugă în coș</Text>
                     </Pressable>
                   </View>
                 </View>

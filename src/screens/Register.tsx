@@ -17,6 +17,61 @@ type Props = {
 const Register = ({ onNavigate }: Props) => {
   const [showPassword, setShowPassword] = useState(false);
 
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+
+  const handleRegister = async () => {
+    try {
+      setError('');
+      setSuccess('');
+
+      if (!name.trim() || !email.trim() || !password.trim()) {
+        setError('Completează toate câmpurile.');
+        return;
+      }
+
+      setLoading(true);
+
+      const response = await fetch('http://localhost:5100/api/auth/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          password: password,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(data.message || 'Înregistrarea a eșuat.');
+        return;
+      }
+
+      setSuccess(data.message || 'Cont creat cu succes.');
+      setName('');
+      setEmail('');
+      setPassword('');
+
+      setTimeout(() => {
+        onNavigate('login');
+      }, 1000);
+    } catch (err) {
+      console.error('Register error:', err);
+      setError('Nu s-a putut face conexiunea cu serverul.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.mainPanel}>
@@ -44,6 +99,8 @@ const Register = ({ onNavigate }: Props) => {
                 style={styles.input}
                 placeholder="Your full name"
                 placeholderTextColor="rgba(255,255,255,0.55)"
+                value={name}
+                onChangeText={setName}
               />
             </View>
           </View>
@@ -57,6 +114,8 @@ const Register = ({ onNavigate }: Props) => {
                 placeholderTextColor="rgba(255,255,255,0.55)"
                 keyboardType="email-address"
                 autoCapitalize="none"
+                value={email}
+                onChangeText={setEmail}
               />
             </View>
           </View>
@@ -69,6 +128,8 @@ const Register = ({ onNavigate }: Props) => {
                 placeholder="Password"
                 placeholderTextColor="rgba(255,255,255,0.55)"
                 secureTextEntry={!showPassword}
+                value={password}
+                onChangeText={setPassword}
               />
               <Pressable onPress={() => setShowPassword(!showPassword)}>
                 <Text style={styles.showText}>
@@ -78,12 +139,43 @@ const Register = ({ onNavigate }: Props) => {
             </View>
           </View>
 
+          {!!error && (
+            <Text
+              style={{
+                color: '#fecaca',
+                fontSize: 12,
+                marginBottom: 10,
+                textAlign: 'center',
+                fontWeight: '600',
+              }}
+            >
+              {error}
+            </Text>
+          )}
+
+          {!!success && (
+            <Text
+              style={{
+                color: '#bbf7d0',
+                fontSize: 12,
+                marginBottom: 10,
+                textAlign: 'center',
+                fontWeight: '600',
+              }}
+            >
+              {success}
+            </Text>
+          )}
+
           <TouchableOpacity
             style={styles.signInButton}
-            onPress={() => onNavigate('home')}
+            onPress={handleRegister}
             activeOpacity={0.9}
+            disabled={loading}
           >
-            <Text style={styles.signInButtonText}>Create account</Text>
+            <Text style={styles.signInButtonText}>
+              {loading ? 'Creating account...' : 'Create account'}
+            </Text>
           </TouchableOpacity>
 
           <Text style={styles.orText}>or continue with</Text>
